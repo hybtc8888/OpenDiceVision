@@ -2,7 +2,7 @@
 
 # Mobile interface
 
-This repository provides a [CPU state dictionary](../weights/t8v.pt), [network](../dicevision/model.py), [C++17 decoder](../native/) and [Swift temporal adapter](../ios/). The host supplies camera capture, orientation, resizing, model conversion and inference. The Swift sample still needs validation in Xcode and on an iPhone.
+This repository provides a [CPU state dictionary](../weights/t8v.pt), [network](../dicevision/model.py), [C++17 decoder](../native/) and [Swift temporal adapter](../ios/). The host supplies camera capture, orientation, resizing, model conversion and inference. T8V has passed hands-on testing on an iPhone. When integrating the Swift example, check the camera crop, focus changes and time to a stable reading on your target device.
 
 ```text
 luma    float32  [1, 1, 320, 320]

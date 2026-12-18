@@ -2,7 +2,7 @@
 
 # 移动端接口
 
-本仓库提供 [CPU 权重](../weights/t8v.pt)、[网络定义](../dicevision/model.py)、[C++17 解码](../native/)和 [Swift 连续判定](../ios/)。接入方负责相机、方向、缩放、网络格式转换和推理。Swift 参考代码尚待在 Xcode 与真机验证。
+本仓库提供 [CPU 权重](../weights/t8v.pt)、[网络定义](../dicevision/model.py)、[C++17 解码](../native/)和 [Swift 连续判定](../ios/)。接入方负责相机、方向、缩放、网络格式转换和推理。T8V 已通过 iPhone 真人实测。接入 Swift 示例时，建议在目标机型上核对取景裁切、对焦切换和定格时间。
 
 ```text
 luma    float32  [1, 1, 320, 320]

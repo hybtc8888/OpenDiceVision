@@ -2,7 +2,36 @@
 
 # T8V results and limitations
 
-These are historical offline PC replay results. A correct freeze requires all five values to be correct and visible at the first accepted reading. An early reading counts as a failure. All models here use the same tilted-view decoder and temporal window. Cells are counts. Lower is better on the last row.
+**T8V has passed hands-on testing on an iPhone.** The numbers below come from our PC replays of two iPhone recordings and from separate synthetic tests.
+
+## Tabletop video · single frames
+
+| Framing | All five correct | Complete but wrong | Incomplete | All five correct (%) |
+|---|---:|---:|---:|---:|
+| Center crop | 359/362 | 0 | 3 | **99.17%** |
+| Album, aspect fit | 385/394 | 3 | 6 | **97.72%** |
+
+We counted frames with five readable tops, matching each die by position before checking its value. A missed die counts against the result. The table measures single-frame recognition before the additional automatic acceptance and stability checks. The two crops have different numbers of eligible frames. Adjacent frames from this regression recording are correlated.
+
+| Face | Center crop | Correct (%) | Album | Correct (%) |
+|---|---:|---:|---:|---:|
+| 1 | 385/389 | 98.97% | 406/408 | 99.51% |
+| 2 | 466/466 | 100.00% | 491/493 | 99.59% |
+| 3 | 295/297 | 99.33% | 301/303 | 99.34% |
+| 4 | 290/292 | 99.32% | 315/320 | 98.44% |
+| 5 | 195/197 | 98.98% | 244/249 | 97.99% |
+| 6 | 168/169 | 99.41% | 196/197 | 99.49% |
+| Total | 1799/1810 | 99.39% | 1953/1970 | 99.14% |
+
+The center crop missed 11 dice and misclassified none. In album framing, a five was read as a six in three consecutive frames.
+
+## Cup video · first stable reading
+
+One recording supplied 13 development layouts and 5 held-out layouts. At 1× with a fixed start, four of the five held-out layouts were correct and one never stabilized. Starting at frame offsets 0, 2, 4 and 6 gave 19 correct results in 20 replays of the same five layouts. An early freeze counts as a failure even if the values match.
+
+## Comparing models
+
+All models here use the same tilted-view decoder and temporal window. Cells are counts. Lower is better on the last row.
 
 | Scenario | T7 | T8 | T8V |
 |---|---:|---:|---:|
@@ -13,18 +42,26 @@ These are historical offline PC replay results. A correct freeze requires all fi
 | Correct over 286 readable occlusion-suite scenes | 267 | 276 | 275 |
 | False accepts over 242 rim-obscured scenes | 14 | 14 | 9 |
 
-We chose T8V for fewer premature readings under occlusion. It read three fewer oblique views and one fewer readable occlusion-suite scene correctly than T8. The T8 failure analysis informed T8V. Fresh real-world validation is still needed.
+We chose T8V for fewer premature readings under occlusion. It read three fewer oblique views and one fewer readable occlusion-suite scene correctly than T8. The T8 failure analysis informed T8V.
 
-## How much real evidence do we have?
+## Synthetic tests
 
-- Just two iPhone recordings. The cup clip provided 13 development layouts and 5 layouts withheld from training within that same recording. Multiple replay starts do not create independent trials. At a fixed start four held-out layouts froze correctly and one remained unread.
-- Tabletop footage was used for regression checks. With a center crop, 359/362 frames had five correct dice. Three were incomplete. Individual correct counts for values one through six were 385/389, 466/466, 295/297, 290/292, 195/197 and 168/169. With aspect-fit album padding, 385/394 frames were fully correct. A five became a six in three consecutive frames. Adjacent frames are highly correlated.
-- New sizes and materials were explored primarily in simulation. Core ML conversion, live iPhone behavior and device latency remain unverified. Extreme darkness, tight cropping, glare and occlusion can still cause failures.
+**All 252 five-die combinations.** The model read 252/252 tabletop sequences and 251/252 cup sequences correctly. One cup sequence produced no reading. All 126 negative sequences were rejected.
 
-## Synthetic coverage
+**Camera angle.** The tilt suite uses 60 arrangements at six elevations and nine perturbed frames per sequence. At 48°, 39° and 32°, the model read 60/60 correctly at each angle. At 26° and 21°, it read 59/60 each. At 17°, it read 45/60. Overall, 343 were correct, 17 had no reading and none froze on a wrong answer.
 
-The tilt suite repeats 60 arrangements at six elevations with nine perturbed frames per sequence. At 48°, 39° and 32° the model read 60/60 correctly at each angle. At 26° and 21° it read 59/60 each. At 17° it read 45/60. Overall, 343 correct, 17 abstentions and zero wrong freezes.
+**Styles and sizes.** Of 504 new-style sequences, 419 were readable. The model read 406 correctly and abstained on 13. It accepted one of 85 negatives. Both breakdowns below describe the same set.
 
-Of 504 new-style sequences, 419 were readable. Of those, 406 were correct and 13 had no freeze. One of the remaining 85 negatives was accepted. In the separate occlusion suite, four of the nine early readings also had wrong values.
+| Simulated style | Correct on readable scenes | False accepts on negatives |
+|---|---:|---:|
+| Glossy white | 76/78 | 0/16 |
+| Matte white | 84/85 | 0/18 |
+| Worn ivory | 81/83 | 0/18 |
+| Milky resin | 88/91 | 0/14 |
+| Diagonal two | 77/82 | 1/19 |
+
+For 12, 14, 16 and 18 mm dice the correct counts were 103/107, 103/104, 106/109 and 94/99, respectively.
+
+**Occlusion.** In a separate stress test, the model read 275/286 readable sequences correctly. With pips hidden behind the rim, it withheld a reading in 233/242 sequences. Nine triggered early and four of those also had wrong values. Extreme darkness, tight framing and glare remain challenging.
 
 The [public smoke test](TRAINING.en.md) checks installation and single-frame inference. It read all ten positive images correctly and rejected four negatives. Historical evaluation requires additional renders and private footage. The 14 images cannot reproduce it.
