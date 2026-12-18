@@ -1,0 +1,29 @@
+name: "实拍反馈或贡献视频"
+description: "提交识别错误、测试场景或自愿分享的公开录像。"
+body:
+  - type: markdown
+    attributes:
+      value: "此表单和附件公开可见。请移除人脸、倒影、语音和定位。只发文字也可以。[拍摄说明](https://github.com/hybtc8888/OpenDiceVision/blob/main/CONTRIBUTING.md)"
+  - type: textarea
+    id: scene
+    attributes:
+      label: "拍摄场景、设备和骰子样式"
+      placeholder: "桌面或盅内、机位、光线、骰子材质和大小"
+  - type: textarea
+    id: result
+    attributes:
+      label: "实际点数、时间点和读数情况"
+      description: "可附有权公开的脱敏短片或链接。"
+    validations:
+      required: true
+  - type: dropdown
+    id: usage
+    attributes:
+      label: "希望如何使用这份反馈"
+      options:
+        - "仅文字或复现问题，不用于训练"
+        - "允许评测，不用于训练"
+        - "我有权授权训练、评测与公开衍生权重，不授权再分发原片或抽帧"
+        - "另有许可，已在上方说明"
+    validations:
+      required: true

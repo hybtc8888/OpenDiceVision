@@ -1,0 +1,60 @@
+[简体中文](README.md) · **English**
+
+# OpenDiceVision · Read five dice from a phone camera
+
+**T8V** locates the top face of each die and reads values from 1 to 6. It can withhold a result when a side face is ambiguous, the cup rim hides pips, or the count is wrong. Video mode waits for a stable reading.
+
+We trained a **167,227-parameter** detector with **two iPhone videos and 13,104 Blender Cycles renders**. The [weights](weights/t8v.pt) take about **0.69 MB**. This repository includes training, rendering, inference and evaluation code, plus labeled examples.
+
+[Contribute a short video](CONTRIBUTING.en.md) · [Training guide](docs/TRAINING.en.md) · [Results and limitations](docs/RESULTS.en.md) · [Mobile interface](docs/MOBILE.en.md)
+
+## Which dice did we use?
+
+Even white dice with red and blue pips vary. We changed body color, roughness, translucency, bevels and pip size. We trained on both straight and diagonal arrangements of the two pips. Each row shows one style. Each column uses one nominal size in the scene. Camera distance also affects apparent size.
+
+[![20 training renders of glossy white, matte white, worn ivory, milky resin and diagonal-two dice in 12, 14, 16 and 18 mm sizes](docs/styles.en.png)](docs/GALLERY.en.md)
+
+The next grid moves the phone near the rim and varies cup placement and lighting. The bottom row shows cases where the system should withhold a full reading even if it can see some pips. Elevation is measured up from the tabletop.
+
+[![12 training renders showing three cup positions, low elevation, four lighting setups, invalid counts and occlusion](docs/scenes.en.png)](docs/GALLERY.en.md)
+
+Both grids use training images. [Browse all 71 originals](docs/GALLERY.en.md), including 57 training samples, 14 held-out synthetic smoke-test samples and their labels. The two private videos and their extracted frames stay local.
+
+## Read a photo
+
+Run in a Python 3.10+ virtual environment. CPU inference is the default. The weights come with the repository.
+
+```bash
+git clone https://github.com/hybtc8888/OpenDiceVision.git
+cd OpenDiceVision
+python -m pip install -r requirements.txt
+python -m dicevision.predict examples/images/1120001.png
+```
+
+```json
+{"faces": [2, 5, 3, 2, 6], "clear": true, "dim": false}
+```
+
+Faces are ordered by the horizontal position of their centers, left to right. An empty `faces` list means there is no confirmed reading. Add `--boxes` to inspect candidates. Run `python -m dicevision.predict --video private/clip.mp4` to get the first stable reading from a video.
+
+```bash
+python -m dicevision.evaluate --data examples/test.jsonl
+python -m dicevision.train --data examples/train.jsonl examples/test.jsonl --steps 3 --batch 4 --device cpu --out runs/demo
+```
+
+The second command runs a three-step training check in a new directory, leaving T8V intact. [Train from scratch, render new scenes or add your own recordings](docs/TRAINING.en.md).
+
+## How we trained it
+
+1. **Find failure cases in phone footage.** Tabletop and cup videos capture touching dice, visible side faces, camera shake and the cup being lifted. We grouped clips by physical arrangement to keep neighboring frames together.
+2. **Use geometry to generate labels.** Project the top faces and cast multiple rays per pip. A die with a pip known to be hidden by the rim is a negative detection example. Uncertain regions are masked out.
+3. **Detect individual tops.** A convolutional network learns centers, pip counts and top-face boxes together. Two scales cross-check predictions. Duplicate suppression uses width and height separately to preserve front and back dice in oblique views.
+4. **Confirm only the five currently visible dice.** A window checks three frames in ordinary light or five in dim light. A second five-frame track compensates for shared motion. An unreliable frame resets the history.
+
+## Results and what we need next
+
+On PC replay, **4 of 5 held-out real cup layouts** yielded a correct stable reading. One remained unread. On 360 simulated oblique views, 343 were correct and 17 produced no reading. In a separate rim-occlusion test, 9 of 242 sequences triggered early. Real coverage is limited. On-device iPhone validation is still pending. [Comparisons and known failures](docs/RESULTS.en.md)
+
+**Help us improve the model with your dice.** A short move from an oblique angle to a clear overhead view of the same roll makes errors easier to diagnose. With permission and reviewed labels, we can mix new examples with earlier data for incremental training, then check for regressions on separate scenes. Annotations, test reports and code contributions are welcome too.
+
+[Recording and submission guide](CONTRIBUTING.en.md) · [Report a capture](https://github.com/hybtc8888/OpenDiceVision/issues/new?template=video.en.yml) · [MIT license](LICENSE)

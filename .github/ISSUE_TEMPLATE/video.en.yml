@@ -1,0 +1,29 @@
+name: "Capture report or video contribution"
+description: "Report an error or offer an optional public clip."
+body:
+  - type: markdown
+    attributes:
+      value: "This form and its attachments are public. Remove faces, reflections, audio and location data. Text alone is welcome. [Capture guide](https://github.com/hybtc8888/OpenDiceVision/blob/main/CONTRIBUTING.en.md)"
+  - type: textarea
+    id: scene
+    attributes:
+      label: "Scene, phone and dice style"
+      placeholder: "Table or cup, angle, light, material and size"
+  - type: textarea
+    id: result
+    attributes:
+      label: "Ground truth, timestamps and readings"
+      description: "Optionally attach a redacted clip or link you are authorized to publish."
+    validations:
+      required: true
+  - type: dropdown
+    id: usage
+    attributes:
+      label: "How may this contribution be used?"
+      options:
+        - "Text or issue reproduction only, no training"
+        - "Evaluation only, no training"
+        - "I authorize training, evaluation and release of derived weights, without redistribution of video or frames"
+        - "Other permissions described above"
+    validations:
+      required: true
