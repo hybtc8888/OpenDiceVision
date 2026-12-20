@@ -30,4 +30,4 @@ Use `--source table` for tabletop clips. Keep one anonymous group ID per capture
 
 Maintainers review permissions, duplicates and visibility, then group footage by session. Eligible training examples can be mixed with previous samples to fine-tune the current weights. Independent sessions measure five-die accuracy, wrong readings, abstentions and early freezes. Submitting a report never starts training or changes published weights automatically.
 
-Pull requests improving rendering, models, decoding, tests and bilingual documentation are welcome. Include steps to reproduce the change and before/after results on the same test set. Project code and project-owned examples use [MIT](LICENSE).
+Pull requests improving rendering, models, decoding, tests and bilingual documentation are welcome. Include steps to reproduce the change and before/after results on the same test set. Project code and project-owned examples in this version use the [Free Noncommercial License](LICENSE). [Contact the author](https://github.com/hybtc8888/OpenDiceVision/issues/new?template=commercial.yml) for prior written authorization for commercial use.

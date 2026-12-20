@@ -1,21 +1,16 @@
-MIT License
-
+非商业免费使用许可 1.0 / Free Noncommercial License 1.0
 Copyright (c) 2026 hybtc8888
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+本许可适用于本仓库中由作者享有权利并按本许可发布的源代码、模型权重、文档及样例。第三方材料按各自条款使用。此前版本已授予的许可不受影响。
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. 非商业用途可免费使用、复制、研究、修改及再分发上述材料。再分发原件或修改版时，须保留版权声明、本许可和第三方声明，注明修改，并将本项目材料及其修改部分继续按本许可提供。
+2. 商业使用须事先联系作者并取得另行书面授权。商业使用包括用于出售或变现的产品、付费服务、商业客户交付，或用于企业经营的内部系统。免费下载或免费提供给最终用户不自动构成非商业使用。
+3. 商用授权请通过本仓库 GitHub Issues 的 Commercial licensing 表单联系 @hybtc8888。提交申请本身不构成授权。请勿公开敏感信息。
+4. 材料按现状提供。在适用法律允许的范围内，作者不提供任何保证，亦不对使用这些材料造成的损失承担责任。
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+This license applies to the author's source code, model weights, documentation and examples distributed under these terms in this repository. Third-party materials retain their own terms. Previous license grants remain unaffected.
+
+1. You may use, copy, study, modify and redistribute the covered materials free of charge for noncommercial purposes. When redistributing original or modified copies, retain copyright, license and third-party notices, identify changes and provide the covered materials and your modifications to them under these same terms.
+2. Commercial use requires separate prior written authorization from the author. This includes products sold or monetized, paid services, commercial client work and internal systems used for business operations. Making a download or end product free of charge does not by itself make the use noncommercial.
+3. Contact @hybtc8888 through the Commercial licensing form in this repository's GitHub Issues. A request does not grant permission. Do not post sensitive information.
+4. The materials are provided as is. To the extent permitted by law, the author disclaims all warranties and liability for losses arising from their use.

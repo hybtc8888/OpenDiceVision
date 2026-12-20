@@ -1,0 +1,16 @@
+name: 商用授权申请 / Commercial licensing
+description: 联系作者洽谈商业使用 / Contact the author about commercial use
+title: "[Commercial] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这是公开讨论。请勿填写私人联系方式、客户资料或密钥。商用前需取得作者书面授权。
+        This issue is public. Omit personal contacts, client data and secrets. Commercial use requires prior written permission.
+  - type: textarea
+    id: use
+    attributes:
+      label: 计划使用的组件与场景 / Components and intended use
+      description: 请简述相关模型或代码、产品用途和部署方式。 / Briefly describe the model or code, product and deployment.
+    validations:
+      required: true

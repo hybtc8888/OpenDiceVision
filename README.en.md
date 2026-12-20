@@ -2,7 +2,9 @@
 
 # OpenDiceVision · Read five dice from a phone camera
 
-**T8V performed very well in hands-on testing on an iPhone.**
+**Our goal is to build the world's easiest-to-use offline five-dice reader.** T8V has been tested hands-on on an iPhone. It reads all five dice locally without calling an LLM or uploading screenshots. In a separate PC replay of center-cropped tabletop footage, all five dice were correct in **359 of 362 frames**.
+
+[Free for noncommercial use](LICENSE) · [Request commercial permission](https://github.com/hybtc8888/OpenDiceVision/issues/new?template=commercial.yml) · [OpenPokerVision for playing cards](https://github.com/hybtc8888/OpenPokerVision)
 
 **T8V** locates the top face of each die and reads values from 1 to 6. It can withhold a result when a side face is ambiguous, the cup rim hides pips, or the count is wrong. Video mode waits for a stable reading.
 
@@ -71,4 +73,8 @@ The second command runs a three-step training check in a new directory, leaving 
 
 **Help us improve the model with your dice.** A short move from an oblique angle to a clear overhead view of the same roll makes errors easier to diagnose. With permission and reviewed labels, we can mix new examples with earlier data for incremental training, then check for regressions on separate scenes. Annotations, test reports and code contributions are welcome too.
 
-[Recording and submission guide](CONTRIBUTING.en.md) · [Report a capture](https://github.com/hybtc8888/OpenDiceVision/issues/new?template=video.en.yml) · [MIT license](LICENSE)
+[Recording and submission guide](CONTRIBUTING.en.md) · [Report a capture](https://github.com/hybtc8888/OpenDiceVision/issues/new?template=video.en.yml) · [Free Noncommercial License](LICENSE)
+
+## License scope
+
+This version's project-owned code, weights and examples are free for noncommercial use. Commercial use requires [prior written authorization](https://github.com/hybtc8888/OpenDiceVision/issues/new?template=commercial.yml). The [earlier MIT release](https://github.com/hybtc8888/OpenDiceVision/blob/6f4e2275c185beb976d71f69bcd76f8386b66389/LICENSE) and copies already distributed under MIT retain their original permissions.

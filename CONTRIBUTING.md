@@ -30,4 +30,4 @@ python -m dicevision.video private/session.mov --out private/cup01 --source cup 
 
 维护者先核对授权、重复场景和可见性，再按拍摄批次分组。可用于训练的部分与既有样本混合，从当前权重继续训练。独立留出的片段用于比较五颗全对、错误、未读和提前定格。提交不会自动触发训练或直接改变公开权重。
 
-欢迎通过 Pull Request 改进渲染、模型、解码、测试和双语文档。请附上复现步骤及相同测试集的前后结果，代码和仓库自有样例使用 [MIT](LICENSE)。
+欢迎通过 Pull Request 改进渲染、模型、解码、测试和双语文档。请附上复现步骤及相同测试集的前后结果，本版代码及自有样例使用[非商业免费使用许可](LICENSE)，商用请先[联系作者取得授权](https://github.com/hybtc8888/OpenDiceVision/issues/new?template=commercial.yml)。

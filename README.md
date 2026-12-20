@@ -2,7 +2,9 @@
 
 # OpenDiceVision · 五骰顶面识别
 
-**T8V 已通过 iPhone 真人实测，表现出色。**
+**我们的目标是做世界上最好用的本地五骰识别工具。** T8V 已通过 iPhone 真人实测。模型在本地直接读出五颗骰子的点数，无需调用大模型或上传截图。PC 桌面实拍回放采用中心裁切，362 帧中有 **359 帧五颗全对**。
+
+[非商用免费许可](LICENSE) · [商用请先联系作者取得授权](https://github.com/hybtc8888/OpenDiceVision/issues/new?template=commercial.yml) · [扑克牌识别 OpenPokerVision](https://github.com/hybtc8888/OpenPokerVision)
 
 **T8V** 从手机画面中找出五颗骰子的顶面，逐颗读出 1 到 6 点。遇到侧面干扰、盅沿挡点或数量不对时，模型可以暂不报数。视频模式会等待连续画面相互印证。
 
@@ -71,4 +73,8 @@ python -m dicevision.train --data examples/train.jsonl examples/test.jsonl --ste
 
 **欢迎用你手边的骰子帮我们迭代。** 最有用的是拍下同一局面从斜角到俯拍的过程，让我们知道模型哪里看错了。新素材经同意、标注和复核后，可和既有数据一起做增量训练，再用独立场景检查是否退步。也欢迎提交标注、测试结果或代码改进。
 
-[拍摄与投稿指南](CONTRIBUTING.md) · [提交实拍反馈](https://github.com/hybtc8888/OpenDiceVision/issues/new?template=video.yml) · [MIT 许可](LICENSE)
+[拍摄与投稿指南](CONTRIBUTING.md) · [提交实拍反馈](https://github.com/hybtc8888/OpenDiceVision/issues/new?template=video.yml) · [非商业免费使用许可](LICENSE)
+
+## 许可范围
+
+本版源码、自有权重及自有样例非商用免费。商用须[联系作者](https://github.com/hybtc8888/OpenDiceVision/issues/new?template=commercial.yml)并事先取得书面授权。[此前按 MIT 发布的版本](https://github.com/hybtc8888/OpenDiceVision/blob/6f4e2275c185beb976d71f69bcd76f8386b66389/LICENSE)仍按当时的许可使用，包括已按 MIT 提供的文件。
